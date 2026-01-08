@@ -4,16 +4,17 @@ using Markdown: Markdown
 using Dates: Dates, now, UTC
 
 using Documenter: Documenter
-import Documenter.Documents
+#import Documenter.Documents
 import Documenter.Writers
-import Documenter.Writers.FormatSelector
-import Documenter.Anchors
+#import Documenter.Writers.FormatSelector
+import Documenter.Writers.HTMLWriter.RD
+#import Documenter.Anchors
 import Documenter.Selectors
 import Documenter.Documenter
-import Documenter.Utilities
-using Documenter.Utilities.DOM: DOM, Tag, @tags
-using Documenter.Utilities: Default
-using Documenter.Utilities.MDFlatten
+#import Documenter.Utilities
+#using Documenter.Utilities.DOM: DOM, Tag, @tags
+#using Documenter.Utilities: Default
+#using Documenter.Utilities.MDFlatten
 
 using ANSIColoredPrinters: ANSIColoredPrinters
 
@@ -27,7 +28,8 @@ export EPUB
 
 #####
 
-abstract type EPUBFormat <: Documenter.Writers.FormatSelector end
+#abstract type EPUBFormat <: Documenter.Writers.FormatSelector end
+abstract type EPUBFormat <: Documenter.Writers.HTMLWriter.RD end  
 
 Selectors.order(::Type{EPUBFormat}) = 4.0 # or a higher number.
 Selectors.matcher(::Type{EPUBFormat}, fmt, _) = isa(fmt, EPUB)
